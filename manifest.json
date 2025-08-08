@@ -1,0 +1,127 @@
+{
+    "_version": "1.7.0",
+    "sap.app": {
+        "id": "com.zhr_ess033ZHR_Financial_Assistance",
+        "type": "application",
+        "i18n": "i18n/i18n.properties",
+        "applicationVersion": {
+            "version": "1.0.0"
+        },
+        "title": "{{appTitle}}",
+        "description": "{{appDescription}}",
+        "sourceTemplate": {
+            "id": "servicecatalog.connectivityComponent",
+            "version": "0.0.0"
+        },
+        "dataSources": {
+            "main": {
+                "uri": "/sap/opu/odata/sap/ZESS033_FA_SRV/",
+                "type": "OData",
+                "settings": {
+                    "odataVersion": "2.0",
+                    "localUri": "localService/metadata.xml"
+                }
+            }
+        }
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "icons": {
+            "icon": "",
+            "favIcon": "",
+            "phone": "",
+            "phone@2": "",
+            "tablet": "",
+            "tablet@2": ""
+        },
+        "deviceTypes": {
+            "desktop": true,
+            "tablet": true,
+            "phone": true
+        },
+        "supportedThemes": [
+            "sap_hcb",
+            "sap_belize"
+        ]
+    },
+    "sap.ui5": {
+        "rootView": {
+            "viewName": "com.zhr_ess033ZHR_Financial_Assistance.view.App",
+            "type": "XML",
+            "async": true
+        },
+        "dependencies": {
+            "minUI5Version": "1.30.0",
+            "libs": {
+                "sap.collaboration": {},
+                "sap.m": {},
+                "sap.ui.comp": {},
+                "sap.ui.core": {},
+                "sap.ui.layout": {},
+                "sap.ushell": {},
+                "sap.uxap": {}
+            }
+        },
+        "contentDensities": {
+            "compact": true,
+            "cozy": true
+        },
+        "models": {
+            "i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "settings": {
+                    "bundleName": "com.zhr_ess033ZHR_Financial_Assistance.i18n.i18n"
+                }
+            },
+            "": {
+                "dataSource": "main",
+                "preload": true
+            }
+        },
+        "resources": {
+            "css": [
+                {
+                    "uri": "css/style.css"
+                }
+            ]
+        },
+        "routing": {
+            "config": {
+                "viewType": "XML",
+                "viewPath": "com.zhr_ess033ZHR_Financial_Assistance.view",
+                "transition": "slide",
+                "async": true,
+                "controlId": "App",
+                "controlAggregation": "pages"
+            },
+            "routes": [
+                {
+                    "name": "home",
+                    "pattern": "",
+                    "target": "homeTarget"
+                },
+                {
+                    "name": "approve",
+                    "pattern": "approve/{Id}",
+                    "target": "approve"
+                }
+            ],
+            "targets": {
+                "approve": {
+                    "viewName": "Approve",
+                    "viewId": "approve",
+                    "viewLevel": 1
+                },
+                "homeTarget": {
+                    "viewType": "XML",
+                    "viewName": "home",
+                    "viewLevel": 1
+                }
+            }
+        }
+    },
+    "sap.platform.abap": {
+        "uri": "/sap/bc/ui5_ui5/sap/zhr_fin_assit",
+        "_version": "1.1.0"
+    }
+}

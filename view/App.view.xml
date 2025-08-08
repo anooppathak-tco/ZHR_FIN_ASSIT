@@ -1,0 +1,9 @@
+<core:View
+ controllerName="com.zhr_ess033ZHR_Financial_Assistance.controller.App"
+ displayBlock="true"
+ xmlns="sap.m"
+ xmlns:core="sap.ui.core"
+ xmlns:mvc="sap.ui.core.mvc" >
+    <App id="App" height="100%">
+    </App>
+</core:View>

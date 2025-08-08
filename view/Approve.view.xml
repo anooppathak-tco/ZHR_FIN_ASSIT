@@ -1,0 +1,185 @@
+<mvc:View xmlns:html="http://www.w3.org/1999/xhtml" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:f="sap.ui.layout.form"
+	xmlns:l="sap.ui.layout" xmlns:core="sap.ui.core" xmlns:upload="sap.m.upload"
+	controllerName="com.zhr_ess033ZHR_Financial_Assistance.controller.Approve" displayBlock="true">
+	<App>
+		<pages>
+			<Page id="tt1y" title="{i18n>finAssitance}">
+				<content>
+					<VBox>
+						<f:SimpleForm title="{i18n>empInfo}" id="empDisplayBasic" editable="false" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="5"
+							labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="3" emptySpanM="0" emptySpanS="0" columnsXL="2"
+							columnsL="1" columnsM="1" singleContainerFullSize="false">
+							<f:content>
+								<Label text="{i18n>empName}" id="empNameLbl"/>
+								<Text text="{requestMdl>/Ename}"/>
+								<Label text="{i18n>empBadge}" id="empBadgeLbl"/>
+								<Text text="{requestMdl>/Pernr}"/>
+								<Label text="{i18n>costCenter}" id="costCenterLbl"/>
+								<Text text="{requestMdl>/Kostl}"/>
+								<Label text="{i18n>jobTitle}" id="jobTitleLbl"/>
+								<Text text="{requestMdl>/PositionName}"/>
+								<Label text="{i18n>reqType}"/>
+								<Text text="{requestMdl>/ReqTypeName}({requestMdl>/ReqType})"/>
+								<Label text="{i18n>appForm}"/>
+								<Link
+									text="{i18n>appFormText}"
+									press="handleLinkPress" />
+							</f:content>
+						</f:SimpleForm>
+						<f:SimpleForm title="{i18n>details}" id="childBirthForm1" editable="false" visible="{= ${requestMdl>/ReqType} === '10' }"
+							layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="5" labelSpanM="4" labelSpanS="12" 
+							adjustLabelSpan="false" emptySpanXL="0"	emptySpanL="3" emptySpanM="0" emptySpanS="0"
+							columnsXL="2" columnsL="1" columnsM="1" singleContainerFullSize="false">
+							<f:content>
+								<Table id="childTab" mode="None" 
+									items="{ChildMdl>/}"
+									growing="true" growingThreshold="4" growingScrollToLoad="false">
+									<columns>
+										<Column>
+											<Label text="{i18n>Name}"/>
+										</Column>
+										<Column>
+											<Label text="{i18n>Id}"/>
+										</Column>
+										<Column>
+											<Label text="{i18n>begda}"/>
+										</Column>
+									</columns>
+									<items>
+										<ColumnListItem>
+											<cells>
+												<Text text="{ChildMdl>Ename}"/>
+											</cells>
+											<cells>
+												<Text text="{ChildMdl>Id}"/>
+											</cells>
+											<cells>
+												<Text text="{ path :'ChildMdl>Bdate', type: 'sap.ui.model.type.Date'}"/>
+											</cells>
+										</ColumnListItem>
+									</items>
+									<layoutData>
+										<l:GridData span="L8 M5 S5"/>
+									</layoutData>
+								</Table>
+							</f:content>
+						</f:SimpleForm>
+						<f:SimpleForm title="{i18n>details}" id="childNeedForm" editable="false" visible="{= ${requestMdl>/ReqType} === '20' }"
+							layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="5" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0"
+							emptySpanL="3" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="1" columnsM="1" singleContainerFullSize="false">
+							<f:content>
+								<Table id="selectedChildList"
+								    items="{ChildMdl>/}"
+									growing="true" growingThreshold="4" growingScrollToLoad="false">
+									<columns>
+										<Column>
+											<Label text="{i18n>Name}"/>
+										</Column>
+										<Column>
+											<Label text="{i18n>Id}"/>
+										</Column>
+										<Column>
+											<Label text="{i18n>begda}"/>
+										</Column>
+									</columns>
+									<items>
+										<ColumnListItem>
+											<cells>
+												<Text text="{ChildMdl>Ename}"/>
+											</cells>
+											<cells>
+												<Text text="{ChildMdl>Id}"/>
+											</cells>
+											<cells>
+												<Text text="{ path :'ChildMdl>Bdate', type: 'sap.ui.model.type.Date'}"/>
+											</cells>
+										</ColumnListItem>
+									</items>
+									<layoutData>
+										<l:GridData span="L8 M5 S5"/>
+									</layoutData>
+								</Table>	
+							</f:content>
+						</f:SimpleForm>
+						<f:SimpleForm title="{i18n>details}" id="dthForm" editable="false" visible="{= ${requestMdl>/ReqType} === '30' }" layout="ResponsiveGridLayout"
+							labelSpanXL="4" labelSpanL="3" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="1" emptySpanM="0"
+							emptySpanS="0" columnsXL="2" columnsL="3" columnsM="1" singleContainerFullSize="false">
+							<f:content>
+								<Label text="{i18n>relDth}" id="rltId"/>
+								<Text text="{requestMdl>/RelName}"/>
+								<Label text="{i18n>dthId}" id="dthLbl"/>
+								<Text text="{requestMdl>/DeathId}" id="dthInpId"/>
+							</f:content>
+						</f:SimpleForm>
+						<f:SimpleForm id="dis" editable="true" visible="{= ${requestMdl>/ReqType} === '40' }" layout="ResponsiveGridLayout" title="{i18n>details}"
+							labelSpanXL="4" labelSpanL="2" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="4" emptySpanM="0"
+							emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+							<f:content>
+								<Label text="{i18n>begda}" id="begdaLbl"/>
+								<Text text="{ path: 'requestMdl>/DisasterDate', type: 'sap.ui.model.type.Date'}"/>
+								<ToolbarSpacer></ToolbarSpacer>
+								<Table id="disTable"  items="{disMdl>/}">
+									<columns>
+										<Column>
+											<Label text="{i18n>disaster}"/>
+										</Column>
+									</columns>
+									<items>
+										<ColumnListItem>
+											<cells>
+												<Text text="{disMdl>Name}"/>
+											</cells>
+										</ColumnListItem>
+									</items>
+									<layoutData>
+										<l:GridData span="L8 M5 S5"/>
+									</layoutData>
+								</Table>
+							</f:content>
+						</f:SimpleForm>
+					</VBox>
+					<VBox visible="true">
+						<Panel headerText="{i18n>attachment}">
+							<UploadCollection
+								uploadUrl="/sap/opu/odata/sap/ZESS033_FA_SRV/AttachmentSet"
+								id="UploadCollection"
+								multiple="true"
+								sameFilenameAllowed="true"
+								instantUpload="false"
+								uploadButtonInvisible="true"
+								uploadEnabled="false"
+								items="{
+									path: 'attachModel>/',
+									templateShareable: false,
+									sorter: {
+										path: 'attachModel>TypeName',
+										descending: false,
+										group: true
+									},
+									groupHeaderFactory: '.getGroupHeader'
+									}">
+								<items>
+									<UploadCollectionItem
+										visibleDelete="false"
+										visibleEdit="false"
+										url="{attachModel>url}"
+										documentId="{attachModel>Id}" 
+										fileName="{attachModel>FileName}"
+										mimeType="{attachModel>FileType}" >
+									</UploadCollectionItem>
+								</items>
+							</UploadCollection>						
+						</Panel>
+					</VBox>
+				</content>
+				<footer>
+					<OverflowToolbar>
+						<ToolbarSpacer/>
+						<Button id="approveBtn" text="{i18n>Approve}" press="onApprovePress" ></Button>
+						<Button id="rejectBtn" text="{i18n>Reject}" press="onRejectPress"></Button>
+					</OverflowToolbar>
+				</footer>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>
